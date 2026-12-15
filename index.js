@@ -12,6 +12,7 @@
 // Only added lines are checked. Pre-existing comments are not the agent's work.
 
 import fs from 'node:fs'
+import { makeLogger } from '@vasilvestre/opencode-plugin-kit'
 
 const DISABLE_FILE = 'comment-checker-disable-file'
 const ALLOW_LINE = '@allow'
@@ -200,6 +201,7 @@ export { patchPaths, truncate, MAX_REPORT_CHARS }
 export default {
   id: 'vasilvestre.opencode-comment-checker',
   async setup(ctx) {
+    const log = makeLogger('opencode-comment-checker', ctx.options ?? ctx?.options)
     // write replaces the whole file, so the previous content is gone by the time
     // the hook runs. Fingerprint every file this plugin saw before it changed;
     // a write to an unknown file is a new file, and all of it is the agent's.
@@ -243,6 +245,7 @@ export default {
         if (findings.length > 0) notes.push(report(findings, filePath))
       }
       if (notes.length === 0) return
+      log('findings', { files: notes.length })
 
       const note = truncate(notes.join('\n\n'))
       const existing = typeof event.result.content === 'string' ? event.result.content : ''

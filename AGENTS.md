@@ -10,7 +10,7 @@ After an `edit`, `write`, or `patch`, it scans the comments the tool added and
 appends a warning to the tool result when one only restates the code. The model
 reads the warning on its next turn and fixes it.
 
-The plugin is one file, `index.js`, with no build step and no dependency.
+The plugin is one file, `index.js`, with no build step and one dependency: `@vasilvestre/opencode-plugin-kit`.
 
 ## Layout
 
@@ -37,8 +37,9 @@ The plugin is one file, `index.js`, with no build step and no dependency.
   A large patch must not push a long session into compaction.
 - **Unknown extensions are skipped, not guessed.** A missing entry in `SYNTAX`
   means the file is not checked.
-- **No dependency.** The plugin imports `node:fs` and nothing else. Adding a
-  package to a 5 kB plugin is a cost the user pays on every install.
+- **Only the kit dependency.** The plugin imports `node:fs` and
+  `@vasilvestre/opencode-plugin-kit`. Adding another package to a 5 kB plugin
+  is a cost the user pays on every install.
 
 ## The rules
 

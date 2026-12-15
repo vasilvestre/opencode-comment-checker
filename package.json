@@ -1,6 +1,6 @@
 {
   "name": "@vasilvestre/opencode-comment-checker",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Flags comments that add nothing after an edit, write, or patch in OpenCode v2.",
   "keywords": [
     "opencode",
@@ -32,6 +32,9 @@
     "README.md",
     "LICENSE"
   ],
+  "dependencies": {
+    "@vasilvestre/opencode-plugin-kit": "^0.1.1"
+  },
   "scripts": {
     "test": "node --test index.test.mjs"
   },

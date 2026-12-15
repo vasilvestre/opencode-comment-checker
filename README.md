@@ -24,7 +24,7 @@ Or add it to `opencode.jsonc`:
 }
 ```
 
-Requires OpenCode 2. The plugin uses the v2 `Plugin.define` API and has no dependency.
+Requires OpenCode 2. The plugin uses the v2 `Plugin.define` API and depends only on `@vasilvestre/opencode-plugin-kit`.
 
 ## What it flags
 
