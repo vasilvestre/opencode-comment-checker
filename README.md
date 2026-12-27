@@ -4,6 +4,8 @@ Flags comments that add nothing, after an `edit`, `write`, or `patch` in OpenCod
 
 This project is not built by the OpenCode team and is not affiliated with it in any way.
 
+Only OpenCode v2 is supported. OpenCode v1 is not.
+
 The model sees the warning on its next turn and can fix it. The plugin never blocks a write: a false positive must not cost you a working edit.
 
 ```text
